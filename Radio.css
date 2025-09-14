@@ -1,0 +1,772 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* CSS Variables */
+:root {
+  --primary-bg: #0a0a0f;
+  --secondary-bg: #1a1a2e;
+  --accent-bg: #16213e;
+  --neon-cyan: #00ffff;
+  --neon-pink: #ff0080;
+  --neon-purple: #8a2be2;
+  --neon-green: #39ff14;
+  --neon-yellow: #ffff00;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-dim: #707070;
+  --border-glow: var(--neon-cyan);
+  --shadow-glow: 0 0 20px rgba(0, 255, 255, 0.3);
+  --shadow-pink: 0 0 20px rgba(255, 0, 128, 0.3);
+  --grid-pattern: linear-gradient(rgba(0,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,0.1) 1px, transparent 1px);
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================== 
+   STANDARDIZED NAVBAR CSS 
+   Copy this EXACT navbar section to ALL your CSS files 
+   =========================================== */
+
+/* Navbar - STANDARDIZED VERSION */
+.navbar {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(16, 33, 62, 0.95));
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateY(0);
+}
+
+.navbar-brand {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 1.8rem;
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 15px var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-decoration: none;
+  white-space: normal;
+  text-align: left;
+  word-break: break-all;
+  margin-right: auto;
+}
+
+.navbar-nav {
+  list-style: none;
+  display: flex;
+  margin-left: 5%;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-nav .nav-item {
+  margin: 0 0.8rem;
+}
+
+.navbar-nav .nav-link {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1.2rem !important;
+  margin: 0 0.8rem;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--neon-pink) !important;
+  text-shadow: 0 0 10px var(--neon-pink);
+  transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.navbar.navbar-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.navbar.navbar-visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--neon-pink) !important;
+    text-shadow: 0 0 10px var(--neon-pink);
+}
+
+/* =========================================== 
+   BODY PADDING - STANDARDIZED 
+   Update your body rule to include this padding 
+   =========================================== */
+
+/* Body and global */
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: #000;
+    color: var(--neon-cyan);
+    min-height: 100vh;
+    padding-top: 80px; /* ADD THIS TO ALL BODY RULES */
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 0, 0.05) 0%, transparent 50%), 
+      radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.05) 0%, transparent 50%);
+}
+
+/* =========================================== 
+   MOBILE RESPONSIVE - STANDARDIZED 
+   =========================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .navbar-brand {
+    margin-bottom: 1rem;
+    margin-right: 0;
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .navbar-nav .nav-item {
+    margin: 0.25rem 0.5rem;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.25rem 0.75rem !important;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  body {
+    padding-top: 120px; /* Increased for mobile */
+  }
+
+  .radio-container {
+    min-height: calc(100vh - 120px);
+    padding: 10px;
+  }
+
+  .car-radio {
+    width: 100%;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar-nav .nav-item {
+    margin: 0.5rem 0;
+  }
+
+  body {
+    padding-top: 160px; /* Even more space for stacked mobile nav */
+  }
+
+  .radio-container {
+    min-height: calc(100vh - 160px);
+  }
+}
+
+/* =========================================== 
+   ADDITIONAL RESPONSIVE BREAKPOINTS
+   =========================================== */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .car-radio {
+    width: 90%;
+    max-width: 480px;
+  }
+
+  .radio-container {
+    padding: 15px;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .navbar {
+    flex-direction: row;
+    padding: 1rem 1.5rem;
+  }
+
+  .navbar-nav {
+    margin-left: 5%;
+  }
+
+  .navbar-nav .nav-item {
+    margin: 0 0.5rem;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.5rem 0.8rem !important;
+    margin: 0 0.5rem;
+  }
+
+  body {
+    padding-top: 85px;
+  }
+
+  .radio-container {
+    min-height: calc(100vh - 85px);
+    padding: 20px;
+  }
+
+  .car-radio {
+    width: 480px;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .navbar {
+    padding: 1rem 2rem;
+  }
+
+  body {
+    padding-top: 80px;
+  }
+
+  .radio-container {
+    min-height: calc(100vh - 80px);
+    padding: 20px;
+  }
+}
+
+/* Extra responsive features for radio components */
+@media (max-width: 575.98px) {
+  .car-radio {
+    width: 95%;
+    height: auto;
+    min-height: 280px;
+    padding: 10px;
+  }
+
+  .display-section {
+    height: 100px;
+    margin: 10px;
+  }
+
+  .station-name {
+    font-size: 20px;
+  }
+
+  .station-info {
+    font-size: 12px;
+  }
+
+  .frequency-display {
+    font-size: 16px;
+  }
+
+  .controls-section {
+    height: auto;
+    padding: 10px 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .preset-buttons {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .main-controls {
+    order: 1;
+  }
+
+  .volume-section {
+    order: 2;
+  }
+
+  .power-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .transport-btn {
+    width: 25px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .volume-control {
+    width: 60px;
+  }
+
+  .preset-btn {
+    width: 30px;
+    height: 22px;
+    font-size: 9px;
+  }
+}
+
+/* Landscape orientation for mobile */
+@media screen and (orientation: landscape) and (max-height: 480px) {
+  body {
+    padding-top: 70px;
+  }
+
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.4rem;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.3rem 0.8rem !important;
+    font-size: 0.9rem;
+  }
+
+  .radio-container {
+    min-height: calc(100vh - 70px);
+    padding: 10px;
+  }
+
+  .car-radio {
+    height: 250px;
+  }
+
+  .display-section {
+    height: 90px;
+  }
+
+  .controls-section {
+    height: 60px;
+  }
+}
+
+/* Links */
+a {
+  color: #0077cc;
+  text-decoration: none;
+}
+
+/* Radio UI container */
+.radio-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px); /* Account for navbar height */
+    padding: 20px;
+}
+
+/* Radio box */
+.car-radio {
+    width: 480px;
+    height: 280px;
+    background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+    border: 3px solid #333;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.car-radio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    opacity: 0.6;
+}
+
+/* Display Section */
+.display-section {
+    height: 120px;
+    background: #000;
+    border: 2px solid #444;
+    margin: 15px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.display-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+        90deg, transparent, transparent 1px, rgba(0, 255, 255, 0.02) 1px, rgba(0, 255, 255, 0.02) 2px
+    ), repeating-linear-gradient(
+        0deg, transparent, transparent 1px, rgba(0, 255, 255, 0.02) 1px, rgba(0, 255, 255, 0.02) 2px
+    );
+}
+
+.station-display {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    right: 15px;
+}
+
+.station-name {
+    color: var(--neon-yellow);
+    font-size: 24px;
+    font-weight: 600;
+    text-shadow: 0 0 10px var(--neon-yellow);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.station-info {
+    color: var(--neon-cyan);
+    font-size: 14px;
+    font-family: 'Share Tech Mono', monospace;
+    opacity: 0.8;
+}
+
+.frequency-display {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 18px;
+    color: #ff6b6b;
+    text-shadow: 0 0 5px #ff6b6b;
+}
+
+/* Status Indicator */
+.status-indicator {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.signal-bars {
+    display: flex;
+    gap: 2px;
+}
+
+.signal-bar {
+    width: 3px;
+    background: #00ff00;
+    border-radius: 1px;
+    box-shadow: 0 0 3px #00ff00;
+}
+
+.signal-bar:nth-child(1) { height: 6px; }
+.signal-bar:nth-child(2) { height: 10px; }
+.signal-bar:nth-child(3) { height: 14px; }
+.signal-bar:nth-child(4) { height: 18px; }
+
+/* Live dot */
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--neon-pink);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 8px var(--neon-pink);
+    margin-left: 8px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Controls Section */
+.controls-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 80px;
+}
+
+.preset-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.preset-row {
+    display: flex;
+    gap: 8px;
+}
+
+.preset-btn {
+    width: 35px;
+    height: 25px;
+    background: linear-gradient(145deg, #333, #222);
+    border: 1px solid #555;
+    border-radius: 3px;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.preset-btn:hover {
+    background: linear-gradient(145deg, #444, #333);
+    color: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+.preset-btn.active {
+    background: linear-gradient(145deg, #ff6b6b, #ff4757);
+    color: #fff;
+    border-color: #ff6b6b;
+    box-shadow: 0 0 12px rgba(255, 107, 107, 0.5);
+}
+
+/* Main controls */
+.main-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.power-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #333, #111);
+    border: 2px solid #555;
+    color: #00ff00;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.power-btn:hover {
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+    border-color: #00ff00;
+}
+
+.power-btn.on {
+    background: linear-gradient(145deg, #00aa00, #006600);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+}
+
+/* Transport controls */
+.transport-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.transport-btn {
+    width: 30px;
+    height: 20px;
+    background: linear-gradient(145deg, #333, #222);
+    border: 1px solid #555;
+    border-radius: 2px;
+    color: #aaa;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.transport-btn:hover {
+    color: var(--neon-cyan);
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+/* Volume section */
+.volume-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.volume-label {
+    font-size: 10px;
+    color: #888;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.volume-control {
+    width: 80px;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+}
+
+.volume-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #ffff00, #ff6b6b);
+    border-radius: 2px;
+    width: 50%;
+    transition: width 0.2s;
+}
+
+.volume-thumb {
+    position: absolute;
+    top: -3px;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Hide audio element */
+.audio-element {
+    display: none;
+}
+
+/* Brand logo */
+.brand-logo {
+    position: absolute;
+    bottom: 5px;
+    left: 15px;
+    font-size: 8px;
+    color: #555;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+/* Glow effect */
+.glow-effect {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+    border-radius: 10px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.car-radio.powered-on .glow-effect {
+    opacity: 0.3;
+    animation: rotate-glow 4s linear infinite;
+}
+
+@keyframes rotate-glow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Equalizer bars */
+.eq-bars {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.car-radio.powered-on .eq-bars {
+    opacity: 1;
+}
+
+.eq-bar {
+    width: 3px;
+    background: var(--neon-cyan);
+    border-radius: 1px;
+    animation: eq-bounce 0.8s infinite ease-in-out;
+}
+
+.eq-bar:nth-child(1) { height: 8px; animation-delay: 0s; }
+.eq-bar:nth-child(2) { height: 12px; animation-delay: 0.1s; }
+.eq-bar:nth-child(3) { height: 6px; animation-delay: 0.2s; }
+.eq-bar:nth-child(4) { height: 10px; animation-delay: 0.3s; }
+.eq-bar:nth-child(5) { height: 14px; animation-delay: 0.4s; }
+.eq-bar:nth-child(6) { height: 8px; animation-delay: 0.5s; }
+
+@keyframes eq-bounce {
+    0%, 40%, 100% { transform: scaleY(0.4); }
+    20% { transform: scaleY(1); }
+}
+
+/* Optional fixed position for radio */
+.radio-fixed-position {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    z-index: 100;
+}
+
+.navbar {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navbar-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.navbar-visible {
+  transform: translateY(0);
+  opacity: 1;
+}

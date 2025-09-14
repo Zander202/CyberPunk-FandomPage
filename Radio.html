@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NightRadio</title>
+    <link rel="stylesheet" href="Radio.css">
+</head>
+<body>
+    <nav class="navbar navbar-visible">
+        <div class="navbar-brand">NightCity</div>
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="Characters.html">Characters</a></li>
+            <li class="nav-item"><a class="nav-link" href="Contact.html">ContactUs</a></li>
+            <li class="nav-item"><a class="nav-link" href="Download Images.html">Images</a></li>
+            <li class="nav-item"><a class="nav-link" href="News.html">24/7 News</a></li>
+            <li class="nav-item"><a class="nav-link active" href="Radio.html">NightRadio</a></li>
+        </ul>
+    </nav>
+    <div class="radio-container">
+        <div class="car-radio" id="carRadio">
+            <div class="glow-effect"></div>
+            <div class="display-section">
+                <div class="display-bg"></div>
+                <div class="station-display">
+                    <div class="station-name" id="stationName">RADIO OFF</div>
+                    <div class="station-info" id="stationInfo">PRESS POWER TO ACTIVATE</div>
+                </div>
+                <div class="frequency-display" id="frequencyDisplay">---.-- FM</div>
+                <div class="status-indicator">
+                    <div class="signal-bars">
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                        <div class="signal-bar"></div>
+                    </div>
+                    <div class="live-dot"></div>
+                </div>
+                <div class="eq-bars">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+            </div>
+            <div class="controls-section">
+                <div class="preset-buttons">
+                    <div class="preset-row">
+                        <button class="preset-btn" data-station="0">1</button>
+                        <button class="preset-btn" data-station="1">2</button>
+                        <button class="preset-btn" data-station="2">3</button>
+                    </div>
+                </div>
+                <div class="main-controls">
+                    <button class="power-btn" id="powerBtn">⏻</button>
+                    <div class="transport-controls">
+                        <button class="transport-btn" id="prevBtn">◀</button>
+                        <button class="transport-btn" id="nextBtn">▶</button>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <div class="volume-label">VOL</div>
+                    <div class="volume-control" id="volumeControl">
+                        <div class="volume-fill" id="volumeFill"></div>
+                        <div class="volume-thumb" id="volumeThumb"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="brand-logo">ARASAKA ELECTRONICS</div>
+            <audio class="audio-element" id="radioAudio">
+                <source id="audioSource" src="" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+    <script src="Radio.js"></script>
+</body>
+</html>
